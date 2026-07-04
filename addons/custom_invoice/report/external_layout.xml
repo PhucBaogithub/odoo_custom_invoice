@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="external_layout_custom"
+              inherit_id="web.external_layout_standard">
+
+        <!-- Thay logo -->
+        <xpath expr="//img[contains(@t-if,'company.logo')]" position="replace">
+
+            <img src="/custom_invoice/static/src/img/logo.png"
+                 style="width:180px;height:auto;"/>
+
+        </xpath>
+
+        <!-- Thêm Hotline và Website -->
+
+        <xpath expr="//div[@name='company_address']"
+               position="inside">
+
+            <br/>
+
+            <strong>Hotline:</strong>
+
+            1900 xxxx
+
+            <br/>
+
+            <strong>Website:</strong>
+
+            www.company.com
+
+        </xpath>
+
+    </template>
+
+</odoo>

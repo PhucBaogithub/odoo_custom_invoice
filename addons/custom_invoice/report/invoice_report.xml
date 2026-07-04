@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <template
+        id="report_invoice_document_custom"
+        inherit_id="account.report_invoice_document">
+
+        <!-- Tiêu đề -->
+
+        <xpath expr="//h2"
+               position="replace">
+
+            <h2
+                style="font-size:28px;
+                       text-align:center;
+                       color:#d40000;
+                       font-weight:bold;">
+
+                HÓA ĐƠN BÁN HÀNG
+
+            </h2>
+
+        </xpath>
+
+        <!-- Thanh đỏ -->
+
+        <xpath expr="//h2"
+               position="after">
+
+            <div
+                style="
+                background:#d40000;
+                height:8px;
+                margin-top:10px;
+                margin-bottom:20px;"/>
+
+        </xpath>
+
+        <!-- Thông tin -->
+
+        <xpath expr="//div[@id='informations']"
+               position="replace">
+
+            <div
+                id="informations"
+                class="row mt-3 mb-3">
+
+                <!-- Công ty -->
+
+                <div class="col-6">
+
+                    <table class="table table-borderless table-sm">
+
+                        <tr>
+
+                            <td width="35%">
+
+                                <strong>Công ty</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.company_id.name"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Địa chỉ</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.company_id.partner_id.contact_address"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>MST</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.company_id.vat"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Điện thoại</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.company_id.phone"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Email</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.company_id.email"/>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <!-- Khách hàng -->
+
+                <div class="col-6">
+
+                    <table class="table table-borderless table-sm">
+
+                        <tr>
+
+                            <td width="35%">
+
+                                <strong>Khách hàng</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.partner_id.name"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Địa chỉ</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.partner_id.contact_address"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>MST</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.partner_id.vat"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Điện thoại</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.partner_id.phone"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Email</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.partner_id.email"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Số HĐ</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.name"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Ngày lập</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.invoice_date"/>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>Hạn thanh toán</strong>
+
+                            </td>
+
+                            <td>
+
+                                <span t-field="o.invoice_date_due"/>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo>

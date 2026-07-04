@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <template
+        id="assets_invoice"
+        inherit_id="web.report_assets_common">
+
+        <xpath expr="." position="inside">
+
+            <link rel="stylesheet"
+                  type="text/css"
+                  href="/custom_invoice/static/src/css/invoice.css"/>
+
+        </xpath>
+
+    </template>
+
+</odoo>
